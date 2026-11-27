@@ -1,5 +1,47 @@
 [
   {
+    "id": "f88117fa2087ad27ce8767d7a6a460c7",
+    "title": "A espada do Destino",
+    "author": "Andrzej Sapkowski",
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication113/v4/9d/2b/37/9d2b3725-ec92-c14a-d7bb-91da465f09c9/9789897731952_a_espada_do_destino.jpg/600x600bb.jpg",
+    "status": "LENDO",
+    "progressPercent": 17,
+    "totalPages": 416,
+    "currentPage": 71,
+    "lastReadAt": "2026-11-27",
+    "rating": 4,
+    "tags": [
+      "Fantasy",
+      "Short Stories",
+      "Action & Adventure",
+      "Adventurous",
+      "Dark"
+    ],
+    "source": "crosspoint",
+    "visible": true,
+    "featured": false,
+    "filename": "A espada do Destino - Andrzej Sapkowski.epub"
+  },
+  {
+    "id": "80ba97d80b32f873cc0ddf062480f380",
+    "title": "O Último Desejo",
+    "author": "Andrzej Sapkowski",
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/05/32/03/053203d5-db64-1b10-a575-e3fa09d60169/9789897730016_o_terceiro_desejo.jpg/600x600bb.jpg",
+    "status": "LIDO",
+    "progressPercent": 100,
+    "totalPages": 397,
+    "currentPage": 397,
+    "completedAt": "2026-11-27",
+    "lastReadAt": "2026-11-27",
+    "tags": [
+      "E-book"
+    ],
+    "source": "crosspoint",
+    "visible": true,
+    "featured": false,
+    "filename": "O Último Desejo - Andrzej Sapkowski.epub"
+  },
+  {
     "id": "orv",
     "title": "Omniscient Reader's Viewpoint",
     "author": "Sing-Shong",
@@ -24,24 +66,6 @@
     "filename": "Omniscient Reader’s Viewpoint - Sing-Shong.epub",
     "review": "Em ORV, o universo inteiro é movido por histórias: cada desafio superado vira um fragmento narrativo que mantém os personagens de pé para o próximo cenário. Enxergo a TI do mesmo jeito — cada área que exploro, cada incidente resolvido e cada projeto que tiro do papel não são apenas códigos isolados, mas capítulos que vão construindo a minha própria história na tecnologia.",
     "quote": "“Toda grande história é construída a partir de pequenos fragmentos acumulados pelo caminho.”"
-  },
-  {
-    "id": "80ba97d80b32f873cc0ddf062480f380",
-    "title": "O Último Desejo",
-    "author": "Andrzej Sapkowski",
-    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/05/32/03/053203d5-db64-1b10-a575-e3fa09d60169/9789897730016_o_terceiro_desejo.jpg/600x600bb.jpg",
-    "status": "LENDO",
-    "progressPercent": 64,
-    "totalPages": 397,
-    "currentPage": 254,
-    "lastReadAt": "2026-11-24",
-    "tags": [
-      "E-book"
-    ],
-    "source": "crosspoint",
-    "visible": true,
-    "featured": false,
-    "filename": "O Último Desejo - Andrzej Sapkowski.epub"
   },
   {
     "id": "de8cfd3971d3562df4571324953da352",
