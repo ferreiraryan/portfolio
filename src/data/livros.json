@@ -1,14 +1,80 @@
 [
   {
+    "id": "orv",
+    "title": "Omniscient Reader's Viewpoint",
+    "author": "Sing-Shong",
+    "coverUrl": "https://covers.openlibrary.org/b/id/14321241-L.jpg",
+    "status": "LIDO",
+    "progressPercent": 100,
+    "totalPages": 2592,
+    "currentPage": 2592,
+    "completedAt": "2026-11-24",
+    "lastReadAt": "2026-11-24",
+    "rating": 5,
+    "tags": [
+      "Webnovel",
+      "Ficção",
+      "Narrativa",
+      "Fantasia",
+      "E-book"
+    ],
+    "source": "crosspoint",
+    "visible": true,
+    "featured": true,
+    "filename": "Omniscient Reader’s Viewpoint - Sing-Shong.epub",
+    "review": "Em ORV, o universo inteiro é movido por histórias: cada desafio superado vira um fragmento narrativo que mantém os personagens de pé para o próximo cenário. Enxergo a TI do mesmo jeito — cada área que exploro, cada incidente resolvido e cada projeto que tiro do papel não são apenas códigos isolados, mas capítulos que vão construindo a minha própria história na tecnologia.",
+    "quote": "“Toda grande história é construída a partir de pequenos fragmentos acumulados pelo caminho.”"
+  },
+  {
+    "id": "80ba97d80b32f873cc0ddf062480f380",
+    "title": "O Último Desejo",
+    "author": "Andrzej Sapkowski",
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication123/v4/05/32/03/053203d5-db64-1b10-a575-e3fa09d60169/9789897730016_o_terceiro_desejo.jpg/600x600bb.jpg",
+    "status": "LENDO",
+    "progressPercent": 64,
+    "totalPages": 397,
+    "currentPage": 254,
+    "lastReadAt": "2026-11-24",
+    "tags": [
+      "E-book"
+    ],
+    "source": "crosspoint",
+    "visible": true,
+    "featured": false,
+    "filename": "O Último Desejo - Andrzej Sapkowski.epub"
+  },
+  {
+    "id": "de8cfd3971d3562df4571324953da352",
+    "title": "Vigiar e Punir - Nascimento da Prisão",
+    "author": "Michel Foucault",
+    "coverUrl": "https://api.metadata.dev/covers/t-2121ebbb1c9d",
+    "status": "LENDO",
+    "progressPercent": 40,
+    "totalPages": 464,
+    "currentPage": 186,
+    "lastReadAt": "2026-11-20",
+    "rating": 5,
+    "tags": [
+      "Philosophy",
+      "Classics",
+      "History"
+    ],
+    "source": "crosspoint",
+    "visible": true,
+    "featured": false,
+    "filename": "Vigiar e Punir - Nascimento da Prisão -- Michel Foucault.epub"
+  },
+  {
     "id": "c2a0d77827c9cb06d4bd4e1a67b63932",
     "title": "Memórias do Subsolo",
     "author": "Fiódor Dostoiévski",
     "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication125/v4/89/72/2e/89722e48-94b0-9d99-8790-e096b6c8392f/1035131430.jpg/600x600bb.jpg",
-    "status": "LENDO",
-    "progressPercent": 55,
+    "status": "LIDO",
+    "progressPercent": 100,
     "totalPages": 199,
-    "currentPage": 109,
-    "lastReadAt": "2026-11-07",
+    "currentPage": 199,
+    "completedAt": "2026-11-20",
+    "lastReadAt": "2026-11-20",
     "rating": 4,
     "tags": [
       "Classics",
@@ -23,30 +89,26 @@
     "filename": "Memórias do Subsolo - Fiódor Dostoiévski.epub"
   },
   {
-    "id": "orv",
-    "title": "Omniscient Reader's Viewpoint",
-    "author": "Sing-shong (싱숑)",
-    "coverUrl": "https://covers.openlibrary.org/b/id/14321241-L.jpg",
+    "id": "3b583be6767092130b8c9055f8e6ea95",
+    "title": "Manifesto do Partido Comunista",
+    "author": "Karl Marx e Friedrich Engels",
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication125/v4/31/5e/f8/315ef8bc-ee53-389a-b71a-5acee7965b53/1022102519.jpg/600x600bb.jpg",
     "status": "LIDO",
     "progressPercent": 100,
-    "totalPages": 2592,
-    "currentPage": 2592,
-    "completedAt": "2026-11-06",
-    "lastReadAt": "2026-11-06",
-    "rating": 5,
+    "totalPages": 60,
+    "currentPage": 60,
+    "completedAt": "2026-11-20",
+    "lastReadAt": "2026-11-20",
     "tags": [
-      "Webnovel",
-      "Ficção",
-      "Narrativa",
-      "Fantasia",
+      "Filosofia",
+      "História",
+      "Política",
       "E-book"
     ],
     "source": "crosspoint",
-    "visible": true,
-    "featured": true,
-    "filename": "Omniscient Reader's Viewpoint (Ch. 501-551) - Sing-shong (싱숑).epub",
-    "review": "Em ORV, o universo inteiro é movido por histórias: cada desafio superado vira um fragmento narrativo que mantém os personagens de pé para o próximo cenário. Enxergo a TI do mesmo jeito — cada área que exploro, cada incidente resolvido e cada projeto que tiro do papel não são apenas códigos isolados, mas capítulos que vão construindo a minha própria história na tecnologia.",
-    "quote": "“Toda grande história é construída a partir de pequenos fragmentos acumulados pelo caminho.”"
+    "visible": false,
+    "featured": false,
+    "filename": "Manifesto do Partido Comunista - Karl Marx e Friedrich Engels.epub"
   },
   {
     "id": "ced0b3935fafd34990f89c11c022836b",
@@ -96,27 +158,6 @@
     "filename": "1984 - George Orwell.epub",
     "review": "Um dos retratos mais contundentes sobre vigilância estatal, manipulação da informação e controle de pensamento. Uma leitura essencial que ressoa diretamente com debates modernos sobre privacidade, criptografia e segurança digital.",
     "quote": "“Guerra é Paz. Liberdade é Escravidão. Ignorância é Força.”"
-  },
-  {
-    "id": "3b583be6767092130b8c9055f8e6ea95",
-    "title": "Manifesto do Partido Comunista",
-    "author": "Karl Marx e Friedrich Engels",
-    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Publication125/v4/31/5e/f8/315ef8bc-ee53-389a-b71a-5acee7965b53/1022102519.jpg/600x600bb.jpg",
-    "status": "LENDO",
-    "progressPercent": 31,
-    "totalPages": 60,
-    "currentPage": 19,
-    "lastReadAt": "2026-11-06",
-    "tags": [
-      "Filosofia",
-      "História",
-      "Política",
-      "E-book"
-    ],
-    "source": "crosspoint",
-    "visible": false,
-    "featured": false,
-    "filename": "Manifesto do Partido Comunista - Karl Marx e Friedrich Engels.epub"
   },
   {
     "id": "one-piece",
