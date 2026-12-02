@@ -121,6 +121,21 @@
         "Treesitter"
       ],
       "featured": true
+    },
+    "visualisit-algo": {
+      "name": "Visualisit — Visualizador de Algoritmos",
+      "category": "CREATIVE WEB",
+      "status": "MVP PUBLICADO [ALGORITMOS]",
+      "summary": "Plataforma web interativa desenvolvida em React e TypeScript para visualização passo a passo de Algoritmos, Estruturas de Dados e Cálculo. Permite explorar desde ordenação, árvores e tabelas hash até conceitos matemáticos de forma visual e determinística.",
+      "stack": [
+        "React",
+        "TypeScript",
+        "Algoritmos",
+        "Estruturas de Dados",
+        "Vite"
+      ],
+      "liveUrl": "https://project-visualizeit.vercel.app/",
+      "featured": true
     }
   },
   "manualProjects": [
@@ -171,5 +186,25 @@
       "featured": true,
       "isManual": true
     }
+  ],
+  "projectOrder": [
+    "visualisit-algo",
+    "manual_1793918369140",
+    "hub_agent",
+    "portfolio",
+    "cronos",
+    "nvimconfigs",
+    "boid_java",
+    "sanfall",
+    "detetive_godot_game",
+    "chess-java",
+    "grene-project",
+    "ecomerce-node",
+    "movie-queue-app",
+    "dotfiles",
+    "javagraphicslearn",
+    "verde.nvim",
+    "codigo-p6",
+    "fireworks_java"
   ]
 }

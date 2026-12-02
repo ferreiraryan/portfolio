@@ -1,7 +1,51 @@
 [
   {
+    "id": "visualisit-algo",
+    "code": "PRJ_01 // VISUALISIT_—_VISUALIZA",
+    "name": "Visualisit — Visualizador de Algoritmos",
+    "category": "CREATIVE WEB",
+    "status": "MVP PUBLICADO [ALGORITMOS]",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Algoritmos",
+      "Estruturas de Dados",
+      "Vite"
+    ],
+    "summary": "Plataforma web interativa desenvolvida em React e TypeScript para visualização passo a passo de Algoritmos, Estruturas de Dados e Cálculo. Permite explorar desde ordenação, árvores e tabelas hash até conceitos matemáticos de forma visual e determinística.",
+    "metrics": "Ciência da Computação • Lógica Visual Passo a Passo • Interface Reativa",
+    "repoUrl": "https://github.com/ferreiraryan",
+    "liveUrl": "https://project-visualizeit.vercel.app/",
+    "commitCount": 1,
+    "stars": 0,
+    "pushedAt": "2026-10-15T00:00:00Z",
+    "featured": true,
+    "isManual": true
+  },
+  {
+    "id": "manual_1793918369140",
+    "code": "PRJ_02 // FEIRA_DE_TROCAS_COTEMI",
+    "name": "FEIRA DE TROCAS COTEMIG",
+    "category": "FULL-STACK",
+    "status": "FINALIZADO",
+    "stack": [
+      "TypeScript",
+      "REACT",
+      "FIREBASE"
+    ],
+    "summary": "Liderei o desenvolvimento de um PWA serverless em Firebase (Auth, Firestore, RTDB e Cloud Functions) que digitalizou a Feira de Trocas do Cotemig, substituindo milhares de fichas físicas por moeda digital. Em 40 dias, integrei carteira para os usuários, PDV para caixas e painel em tempo real, suportando centenas de pessoas e processando milhares de transações em produção estável.",
+    "metrics": "PROJETO MANUAL • 0 BUGS CRÍTICOS",
+    "repoUrl": "#",
+    "liveUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7394444248248545281/",
+    "commitCount": 1,
+    "stars": 0,
+    "pushedAt": "2026-11-05T22:39:29.141Z",
+    "featured": true,
+    "isManual": true
+  },
+  {
     "id": "hub_agent",
-    "code": "PRJ_01 // HUB_AGENT_—_AUTONOMOUS",
+    "code": "PRJ_03 // HUB_AGENT_—_AUTONOMOUS",
     "name": "HUB Agent — Autonomous Orchestrator",
     "category": "AI & ENGINE",
     "status": "ACTIVE LINK",
@@ -22,7 +66,7 @@
   },
   {
     "id": "portfolio",
-    "code": "PRJ_02 // PORTFÓLIO_CINEMATOGRÁF",
+    "code": "PRJ_04 // PORTFÓLIO_CINEMATOGRÁF",
     "name": "Portfólio Cinematográfico",
     "category": "CREATIVE WEB",
     "status": "DEPLOYED [PROD]",
@@ -44,7 +88,7 @@
   },
   {
     "id": "cronos",
-    "code": "PRJ_03 // CRONOS_ENGINE_—_TIME_&",
+    "code": "PRJ_05 // CRONOS_ENGINE_—_TIME_&",
     "name": "Cronos Engine — Time & Telemetry Tracker",
     "category": "AI & ENGINE",
     "status": "STABLE",
@@ -65,7 +109,7 @@
   },
   {
     "id": "nvimconfigs",
-    "code": "PRJ_04 // NEOVIM_DEV_ENVIRONMENT",
+    "code": "PRJ_06 // NEOVIM_DEV_ENVIRONMENT",
     "name": "NeoVim Dev Environment (IDE)",
     "category": "FULL-STACK",
     "status": "DAILY DRIVER",
@@ -86,7 +130,7 @@
   },
   {
     "id": "boid_java",
-    "code": "PRJ_05 // BOIDS_FLOCKING_&_SWARM",
+    "code": "PRJ_07 // BOIDS_FLOCKING_&_SWARM",
     "name": "Boids Flocking & Swarm Simulation",
     "category": "CREATIVE WEB",
     "status": "SIMULATION ACTIVE",
@@ -107,7 +151,7 @@
   },
   {
     "id": "sanfall",
-    "code": "PRJ_06 // SANFALL_—_FALLING_SAND",
+    "code": "PRJ_08 // SANFALL_—_FALLING_SAND",
     "name": "SanFall — Falling Sand Physics",
     "category": "CREATIVE WEB",
     "status": "PHYSICS ENGINE",
@@ -127,29 +171,8 @@
     "featured": true
   },
   {
-    "id": "manual_1793918369140",
-    "code": "PRJ_07 // FEIRA_DE_TROCAS_COTEMI",
-    "name": "FEIRA DE TROCAS COTEMIG",
-    "category": "FULL-STACK",
-    "status": "FINALIZADO",
-    "stack": [
-      "TypeScript",
-      "REACT",
-      "FIREBASE"
-    ],
-    "summary": "Liderei o desenvolvimento de um PWA serverless em Firebase (Auth, Firestore, RTDB e Cloud Functions) que digitalizou a Feira de Trocas do Cotemig, substituindo milhares de fichas físicas por moeda digital. Em 40 dias, integrei carteira para os usuários, PDV para caixas e painel em tempo real, suportando centenas de pessoas e processando milhares de transações em produção estável.",
-    "metrics": "PROJETO MANUAL • 0 BUGS CRÍTICOS",
-    "repoUrl": "#",
-    "liveUrl": "https://www.linkedin.com/feed/update/urn:li:activity:7394444248248545281/",
-    "commitCount": 1,
-    "stars": 0,
-    "pushedAt": "2026-11-05T22:39:29.141Z",
-    "featured": true,
-    "isManual": true
-  },
-  {
     "id": "detetive_godot_game",
-    "code": "PRJ_08 // DETETIVE_NOIR_—_GODOT_",
+    "code": "PRJ_09 // DETETIVE_NOIR_—_GODOT_",
     "name": "Detetive Noir — Godot 2D Engine",
     "category": "CREATIVE WEB",
     "status": "PLAYABLE ALPHA",
@@ -170,7 +193,7 @@
   },
   {
     "id": "chess-java",
-    "code": "PRJ_09 // CHESS_MASTER_—_JAVA_GA",
+    "code": "PRJ_10 // CHESS_MASTER_—_JAVA_GA",
     "name": "Chess Master — Java Game Engine",
     "category": "AI & ENGINE",
     "status": "STABLE BUILD",
@@ -191,7 +214,7 @@
   },
   {
     "id": "grene-project",
-    "code": "PRJ_10 // GRENE_—_MONITORAMENTO_",
+    "code": "PRJ_11 // GRENE_—_MONITORAMENTO_",
     "name": "Grene — Monitoramento Ambiental IoT",
     "category": "AI & ENGINE",
     "status": "EM PRODUÇÃO [IOT & EDGE]",
@@ -213,7 +236,7 @@
   },
   {
     "id": "ecomerce-node",
-    "code": "PRJ_11 // DEVSTORE_—_E_COMMERCE_",
+    "code": "PRJ_12 // DEVSTORE_—_E_COMMERCE_",
     "name": "DevStore — E-commerce Full Stack",
     "category": "FULL-STACK",
     "status": "PUBLICADO [DOCKER & WEB]",
@@ -236,7 +259,7 @@
   },
   {
     "id": "movie-queue-app",
-    "code": "PRJ_12 // MOVIE_QUEUE_—_APP_SOCI",
+    "code": "PRJ_13 // MOVIE_QUEUE_—_APP_SOCI",
     "name": "Movie Queue — App Social Multiplataforma",
     "category": "FULL-STACK",
     "status": "PUBLICADO [ANDROID & PWA]",
@@ -252,29 +275,6 @@
     "metrics": "Mobile & Web (PWA) • Sincronização em Tempo Real • Cloud BaaS",
     "repoUrl": "https://github.com/ferreiraryan",
     "liveUrl": "https://movie-queue-c2e96.web.app/",
-    "commitCount": 1,
-    "stars": 0,
-    "pushedAt": "2026-10-15T00:00:00Z",
-    "featured": true,
-    "isManual": true
-  },
-  {
-    "id": "visualisit-algo",
-    "code": "PRJ_13 // VISUALISIT_—_VISUALIZA",
-    "name": "Visualisit — Visualizador de Algoritmos",
-    "category": "CREATIVE WEB",
-    "status": "MVP PUBLICADO [ALGORITMOS]",
-    "stack": [
-      "React",
-      "TypeScript",
-      "Algoritmos",
-      "Estruturas de Dados",
-      "Vite"
-    ],
-    "summary": "Aplicação interativa em React e TypeScript que anima passo a passo algoritmos clássicos de ordenação como Selection Sort e Insertion Sort.",
-    "metrics": "Ciência da Computação • Lógica Visual Passo a Passo • Interface Reativa",
-    "repoUrl": "https://github.com/ferreiraryan",
-    "liveUrl": "https://github.com/ferreiraryan",
     "commitCount": 1,
     "stars": 0,
     "pushedAt": "2026-10-15T00:00:00Z",
