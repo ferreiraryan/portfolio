@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
-import type { ReadingBook } from "@/types/books";
+import { DEFAULT_CROSSPOINT_SYNC_URL, type ReadingBook } from "@/types/books";
 
 interface AdminLivrosTabProps {
   livros: ReadingBook[];
@@ -24,6 +24,7 @@ export default function AdminLivrosTab({
 
   // Campos de sincronização manual se necessário
   const [syncUrl, setSyncUrl] = useState("");
+  const [showCustomUrl, setShowCustomUrl] = useState(false);
   const [syncUser, setSyncUser] = useState("");
   const [syncKey, setSyncKey] = useState("");
 
@@ -198,13 +199,14 @@ export default function AdminLivrosTab({
   };
 
   // Sincronização direta com a API do CrossPoint Sync
-  const handleTriggerSync = async () => {
+  const handleTriggerSync = async (e?: React.FormEvent) => {
+    e?.preventDefault();
     setIsSyncing(true);
     try {
       const payload: Record<string, string> = {};
-      if (syncUrl) payload.url = syncUrl;
-      if (syncUser) payload.user = syncUser;
-      if (syncKey) payload.key = syncKey;
+      if (syncUrl.trim()) payload.url = syncUrl.trim();
+      if (syncUser.trim()) payload.user = syncUser.trim();
+      if (syncKey.trim()) payload.key = syncKey.trim();
 
       const res = await fetch("/api/admin/sync-crosspoint", {
         method: "POST",
@@ -538,64 +540,85 @@ export default function AdminLivrosTab({
               importando automaticamente todos os livros com progresso, capas (<code className="text-emerald-300">cover_url</code>) e metadados.
             </p>
 
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block text-zinc-400 font-bold mb-1">
-                  URL do Servidor (opcional se já estiver no .env.local):
-                </label>
-                <input
-                  type="text"
-                  placeholder="https://sync.seu-dominio.com ou http://192.168.1.100"
-                  value={syncUrl}
-                  onChange={(e) => setSyncUrl(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white placeholder-zinc-600"
-                />
+            <form onSubmit={handleTriggerSync} className="space-y-4">
+              <div className="space-y-3 text-xs">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-500/25 bg-zinc-950/80 px-3 py-2">
+                  <span className="text-zinc-400 truncate">
+                    Servidor:{" "}
+                    <code className="text-emerald-300 font-semibold">
+                      {(syncUrl.trim() || DEFAULT_CROSSPOINT_SYNC_URL).replace(/^https?:\/\//, "")}
+                    </code>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowCustomUrl((prev) => !prev)}
+                    className="text-[11px] text-emerald-400 hover:text-emerald-300 underline underline-offset-2 flex-shrink-0"
+                  >
+                    {showCustomUrl ? "Ocultar URL" : "Alterar URL"}
+                  </button>
+                </div>
+
+                {showCustomUrl && (
+                  <div>
+                    <label className="block text-zinc-400 font-bold mb-1">
+                      URL Base Personalizada (opcional):
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={DEFAULT_CROSSPOINT_SYNC_URL}
+                      value={syncUrl}
+                      onChange={(e) => setSyncUrl(e.target.value)}
+                      className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-zinc-400 font-bold mb-1">
+                    Usuário (x-auth-user):
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="seu_usuario"
+                    value={syncUser}
+                    onChange={(e) => setSyncUser(e.target.value)}
+                    className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-zinc-400 font-bold mb-1">
+                    Chave / Senha (x-auth-key):
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    placeholder="Senha ou MD5 hash"
+                    value={syncKey}
+                    onChange={(e) => setSyncKey(e.target.value)}
+                    className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white placeholder-zinc-600 focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label className="block text-zinc-400 font-bold mb-1">
-                  Usuário (x-auth-user):
-                </label>
-                <input
-                  type="text"
-                  placeholder="seu_usuario"
-                  value={syncUser}
-                  onChange={(e) => setSyncUser(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white placeholder-zinc-600"
-                />
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSyncModal(false)}
+                  className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-xl text-xs font-bold"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSyncing}
+                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded-xl text-xs uppercase tracking-wider disabled:opacity-50"
+                >
+                  {isSyncing ? "Buscando dados..." : "Iniciar Sincronização"}
+                </button>
               </div>
-
-              <div>
-                <label className="block text-zinc-400 font-bold mb-1">
-                  Chave / Senha (x-auth-key):
-                </label>
-                <input
-                  type="password"
-                  placeholder="Senha ou MD5 hash"
-                  value={syncKey}
-                  onChange={(e) => setSyncKey(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-2 text-white placeholder-zinc-600"
-                />
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-2 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowSyncModal(false)}
-                className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-xl text-xs font-bold"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                onClick={handleTriggerSync}
-                disabled={isSyncing}
-                className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded-xl text-xs uppercase tracking-wider disabled:opacity-50"
-              >
-                {isSyncing ? "Buscando dados..." : "Iniciar Sincronização"}
-              </button>
-            </div>
+            </form>
           </div>
         </div>
       )}

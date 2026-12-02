@@ -82,7 +82,9 @@ const PROJECTS: ProjectItem[] =
     : FALLBACK_PROJECTS;
 
 export default function Projetos() {
-  const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
+  const [selectedId, setSelectedId] = useState<string>(
+    (PROJECTS.find((p) => p.featured) || PROJECTS[0]).id
+  );
   const [filter, setFilter] = useState<string>("★ DESTAQUES");
 
   const categories = [
@@ -178,7 +180,7 @@ export default function Projetos() {
               <p className="text-xs uppercase tracking-[0.14em] text-[#E9D5FF] mb-3 flex items-center justify-between">
                 <span>&gt; MÓDULOS ({filtered.length}):</span>
                 <span className="text-[10px] text-cyan-400">
-                  {filter === "★ DESTAQUES" ? "DESTAQUES SELECIONADOS" : "ORDEM: COMMITS"}
+                  {filter === "★ DESTAQUES" ? "DESTAQUES SELECIONADOS" : "ORDEM: CURADORIA"}
                 </span>
               </p>
               {filtered.map((proj) => {

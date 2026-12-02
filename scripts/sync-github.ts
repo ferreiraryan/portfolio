@@ -27,6 +27,7 @@ const SKILLS_OUTPUT = path.join(ROOT_DIR, "src/data/github-skills.json");
 
 interface OverridesConfig {
   excludedRepos: string[];
+  projectOrder?: string[];
   overrides: Record<
     string,
     {
@@ -595,7 +596,18 @@ async function main() {
     ...finalProjects,
   ];
 
+  const orderMap = new Map<string, number>(
+    (overridesConfig.projectOrder || []).map((id, idx) => [id.toLowerCase(), idx])
+  );
+
   combinedProjects.sort((a, b) => {
+    const posA = orderMap.get(a.id.toLowerCase());
+    const posB = orderMap.get(b.id.toLowerCase());
+
+    if (posA !== undefined && posB !== undefined) return posA - posB;
+    if (posA !== undefined) return -1;
+    if (posB !== undefined) return 1;
+
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
     return (b.commitCount || 0) - (a.commitCount || 0);

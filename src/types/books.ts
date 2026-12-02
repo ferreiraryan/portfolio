@@ -20,6 +20,8 @@ export interface ReadingBook {
   lastReadAt?: string;      // Última sessão de leitura (timestamp ISO)
 }
 
+export const DEFAULT_CROSSPOINT_SYNC_URL = "https://sync.crosspointreader.com";
+
 export interface CrosspointSyncConfig {
   url: string;
   user: string;

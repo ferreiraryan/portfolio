@@ -8,7 +8,7 @@ import {
   parseLocalCrosspointJson,
   mergeBooks,
 } from "@/lib/crosspointSync";
-import type { ReadingBook } from "@/types/books";
+import { DEFAULT_CROSSPOINT_SYNC_URL, type ReadingBook } from "@/types/books";
 
 const LIVROS_FILE = path.join(process.cwd(), "src/data/livros.json");
 
@@ -37,16 +37,23 @@ export async function POST(req: Request) {
       incomingBooks = parseLocalCrosspointJson(body.rawJson);
     } else {
       // Sincronização via API do CrossPoint Sync
-      const url = body.url || process.env.CROSSPOINT_SYNC_URL;
-      const user = body.user || process.env.CROSSPOINT_SYNC_USER;
-      const key = body.key || process.env.CROSSPOINT_SYNC_KEY;
+      const url =
+        (typeof body.url === "string" && body.url.trim()) ||
+        process.env.CROSSPOINT_SYNC_URL?.trim() ||
+        DEFAULT_CROSSPOINT_SYNC_URL;
+      const user =
+        (typeof body.user === "string" && body.user.trim()) ||
+        process.env.CROSSPOINT_SYNC_USER?.trim();
+      const key =
+        (typeof body.key === "string" && body.key.trim()) ||
+        process.env.CROSSPOINT_SYNC_KEY?.trim();
 
-      if (!url || !user || !key) {
+      if (!user || !key) {
         return NextResponse.json(
           {
             ok: false,
             error:
-              "Credenciais do CrossPoint Sync não encontradas. Configure CROSSPOINT_SYNC_URL, CROSSPOINT_SYNC_USER e CROSSPOINT_SYNC_KEY no arquivo .env.local ou informe diretamente na tela.",
+              "Informe o usuário e a senha/chave do CrossPoint Sync (ou configure CROSSPOINT_SYNC_USER e CROSSPOINT_SYNC_KEY no ambiente).",
           },
           { status: 400 }
         );

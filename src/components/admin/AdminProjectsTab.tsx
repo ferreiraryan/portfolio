@@ -18,6 +18,8 @@ export default function AdminProjectsTab({
   const [filterCategory, setFilterCategory] = useState<string>("ALL");
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
   const [isCreatingManual, setIsCreatingManual] = useState(false);
+  const [draggedId, setDraggedId] = useState<string | null>(null);
+  const [dragOverId, setDragOverId] = useState<string | null>(null);
 
   // Formulário para criação/edição
   const [formName, setFormName] = useState("");
@@ -30,6 +32,61 @@ export default function AdminProjectsTab({
   const [formFeatured, setFormFeatured] = useState(false);
 
   const excludedSet = new Set(overrides.excludedRepos || []);
+
+  const reindexProjectCodes = (list: ProjectItem[]): ProjectItem[] =>
+    list.map((p, idx) => {
+      const suffix = p.code.includes("//")
+        ? p.code.split("//").slice(1).join("//").trim()
+        : p.name.toUpperCase().replace(/[-_ ]+/g, "_").slice(0, 22);
+      return {
+        ...p,
+        code: `PRJ_${(idx + 1).toString().padStart(2, "0")} // ${suffix}`,
+      };
+    });
+
+  const applyOrderChange = (
+    nextProjects: ProjectItem[],
+    nextOverridesBase: OverridesConfig = overrides
+  ) => {
+    const reindexed = reindexProjectCodes(nextProjects);
+    const nextOverrides: OverridesConfig = {
+      ...nextOverridesBase,
+      projectOrder: reindexed.map((p) => p.id),
+    };
+    onChange(reindexed, nextOverrides);
+  };
+
+  const moveProjectToTarget = (sourceId: string, targetId: string) => {
+    if (sourceId === targetId) return;
+    const fromIdx = projects.findIndex((p) => p.id === sourceId);
+    const toIdx = projects.findIndex((p) => p.id === targetId);
+    if (fromIdx === -1 || toIdx === -1) return;
+
+    const next = [...projects];
+    const [moved] = next.splice(fromIdx, 1);
+    next.splice(toIdx, 0, moved);
+    applyOrderChange(next);
+  };
+
+  const moveProjectRelative = (projId: string, direction: -1 | 1) => {
+    const visibleIdx = filteredProjects.findIndex((p) => p.id === projId);
+    if (visibleIdx === -1) return;
+    const targetProj = filteredProjects[visibleIdx + direction];
+    if (!targetProj) return;
+    moveProjectToTarget(projId, targetProj.id);
+  };
+
+  const handleResetOrder = () => {
+    const sorted = [...projects].sort((a, b) => {
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+      return (b.commitCount || 0) - (a.commitCount || 0);
+    });
+    const reindexed = reindexProjectCodes(sorted);
+    const nextOverrides: OverridesConfig = { ...overrides };
+    delete nextOverrides.projectOrder;
+    onChange(reindexed, nextOverrides);
+  };
 
   const openEditModal = (proj: ProjectItem) => {
     setEditingProject(proj);
@@ -126,7 +183,12 @@ export default function AdminProjectsTab({
         manualProjects: [...(overrides.manualProjects || []), newProj],
       };
 
-      onChange([newProj, ...projects], newOverrides);
+      const nextList = [newProj, ...projects];
+      if (overrides.projectOrder && overrides.projectOrder.length > 0) {
+        applyOrderChange(nextList, newOverrides);
+      } else {
+        onChange(reindexProjectCodes(nextList), newOverrides);
+      }
     } else if (editingProject) {
       // Atualizar projeto existente
       const repoKey = editingProject.id;
@@ -173,10 +235,13 @@ export default function AdminProjectsTab({
   const handleDeleteManual = (proj: ProjectItem) => {
     if (!confirm(`Deseja realmente remover o projeto manual "${proj.name}"?`)) return;
 
-    const nextProjects = projects.filter((p) => p.id !== proj.id);
+    const nextProjects = reindexProjectCodes(projects.filter((p) => p.id !== proj.id));
     const newOverrides: OverridesConfig = {
       ...overrides,
       manualProjects: (overrides.manualProjects || []).filter((p) => p.id !== proj.id),
+      ...(overrides.projectOrder
+        ? { projectOrder: overrides.projectOrder.filter((id) => id !== proj.id) }
+        : {}),
     };
 
     onChange(nextProjects, newOverrides);
@@ -227,32 +292,120 @@ export default function AdminProjectsTab({
           </select>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-cyan-400 text-black font-bold text-xs hover:bg-cyan-300 transition shadow-[0_0_15px_rgba(34,211,238,0.4)]"
-        >
-          <span>+</span> Novo Projeto Manual / Privado
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleResetOrder}
+            title="Restaurar ordenação automática por destaques e commits"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-fuchsia-500/35 bg-fuchsia-950/40 text-fuchsia-200 hover:border-cyan-400/60 hover:text-cyan-200 font-semibold text-xs transition"
+          >
+            <span>↺</span> Resetar Ordem
+          </button>
+
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-cyan-400 text-black font-bold text-xs hover:bg-cyan-300 transition shadow-[0_0_15px_rgba(34,211,238,0.4)]"
+          >
+            <span>+</span> Novo Projeto Manual / Privado
+          </button>
+        </div>
+      </div>
+
+      {/* Dica de Reordenação */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-fuchsia-300/70">
+        <span>
+          ↕ Arraste os cards ou use as setas <strong className="text-cyan-300">← / →</strong> para alterar a ordem de exibição no portfólio.
+        </span>
+        {overrides.projectOrder && overrides.projectOrder.length > 0 && (
+          <span className="px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold">
+            ORDEM PERSONALIZADA ATIVA
+          </span>
+        )}
       </div>
 
       {/* Grid de Projetos */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredProjects.map((proj) => {
+        {filteredProjects.map((proj, visibleIdx) => {
           const isExcluded = excludedSet.has(proj.id) || excludedSet.has(proj.name);
+          const globalIndex = projects.findIndex((p) => p.id === proj.id);
+          const isDragged = draggedId === proj.id;
+          const isDragOver = dragOverId === proj.id && draggedId !== proj.id;
 
           return (
             <div
               key={proj.id}
-              className={`flex flex-col justify-between p-4 rounded-xl border transition ${
-                isExcluded
+              draggable
+              onDragStart={(e) => {
+                setDraggedId(proj.id);
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", proj.id);
+              }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "move";
+                if (dragOverId !== proj.id) setDragOverId(proj.id);
+              }}
+              onDragLeave={() => {
+                if (dragOverId === proj.id) setDragOverId(null);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                const sourceId = draggedId || e.dataTransfer.getData("text/plain");
+                if (sourceId && sourceId !== proj.id) {
+                  moveProjectToTarget(sourceId, proj.id);
+                }
+                setDraggedId(null);
+                setDragOverId(null);
+              }}
+              onDragEnd={() => {
+                setDraggedId(null);
+                setDragOverId(null);
+              }}
+              className={`flex flex-col justify-between p-4 rounded-xl border transition cursor-grab active:cursor-grabbing ${
+                isDragOver
+                  ? "ring-2 ring-cyan-400 border-cyan-300 scale-[1.01] bg-cyan-950/30"
+                  : isExcluded
                   ? "bg-black/30 border-rose-900/40 opacity-60"
                   : proj.featured
                   ? "bg-[#180A2E] border-amber-400/60 shadow-[0_0_20px_rgba(251,191,36,0.15)]"
                   : "bg-[#120722] border-fuchsia-500/25 hover:border-fuchsia-400/50"
-              }`}
+              } ${isDragged ? "opacity-40" : ""}`}
             >
               <div>
+                {/* Barra de Posição e Reordenação */}
+                <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-fuchsia-500/15">
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono">
+                    <span className="text-fuchsia-400/60 select-none" title="Arraste para reordenar">
+                      ⋮⋮
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/35 text-cyan-300 font-bold">
+                      #{globalIndex + 1}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      disabled={visibleIdx === 0}
+                      onClick={() => moveProjectRelative(proj.id, -1)}
+                      title="Mover para antes"
+                      className="px-2 py-0.5 rounded bg-black/50 border border-fuchsia-500/30 text-fuchsia-200 hover:border-cyan-400 hover:text-cyan-300 text-[11px] font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      disabled={visibleIdx === filteredProjects.length - 1}
+                      onClick={() => moveProjectRelative(proj.id, 1)}
+                      title="Mover para depois"
+                      className="px-2 py-0.5 rounded bg-black/50 border border-fuchsia-500/30 text-fuchsia-200 hover:border-cyan-400 hover:text-cyan-300 text-[11px] font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
+
                 <div className="flex items-center justify-between text-[11px] mb-2">
                   <span className="text-cyan-400 font-mono font-bold truncate max-w-[140px]">
                     {proj.code}

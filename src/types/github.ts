@@ -58,6 +58,7 @@ export interface ChapterItem {
 
 export interface OverridesConfig {
   excludedRepos: string[];
+  projectOrder?: string[];
   overrides: Record<
     string,
     {

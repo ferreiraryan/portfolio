@@ -92,7 +92,8 @@ export async function verifyAuth(baseUrl: string, headers: Record<string, string
 export async function fetchCrosspointSyncData(
   config: CrosspointSyncConfig
 ): Promise<ReadingBook[]> {
-  const baseUrl = config.url.replace(/\/+$/, "");
+  const rawUrl = config.url.trim().replace(/\/+$/, "");
+  const baseUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
   const authKey = formatAuthKey(config.key);
   const headers = {
     "Content-Type": "application/json",
